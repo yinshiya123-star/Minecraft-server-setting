@@ -1,0 +1,45 @@
+# SakuraFrp 客户端配置
+# ========================
+# 复制此文件到你的 frpc 目录，重命名为 frpc.ini
+# 
+# 使用方法:
+#   1. 在你的机器上安装 frp (https://github.com/fatedier/frp/releases)
+#   2. 把 frpc.ini 和 frpc 放同目录
+#   3. 运行: ./frpc -c frpc.ini
+#   4. 或者用 systemd 服务运行
+#
+# 穿透内容:
+#   - Minecraft TCP 25565 -> frp-sea.com:xxx
+#   - BlueMap HTTP 8100 -> frp-sea.com:xxx
+#   - Voice Chat UDP 25566 -> frp-sea.com:xxx (如果frp支持UDP)
+
+[common]
+server_addr = frp-sea.com
+server_port = 31017
+token = YOUR_TOKEN_HERE
+
+# === Minecraft 主端口 (TCP) ===
+[minecraft-tcp]
+type = tcp
+local_ip = 127.0.0.1
+local_port = 25565
+remote_port =  YOUR_MC_PORT
+use_encryption = true
+use_compression = true
+
+# === BlueMap 网页地图 (TCP) ===
+[bluemap-http]
+type = tcp
+local_ip = 127.0.0.1
+local_port = 8100
+remote_port = YOUR_BLUEMAP_PORT
+use_encryption = false
+use_compression = false
+
+# === Simple Voice Chat (UDP) ===
+[voicechat-udp]
+type = udp
+local_ip = 127.0.0.1
+local_port = 25566
+remote_port = YOUR_VOICE_PORT
+use_encryption = true

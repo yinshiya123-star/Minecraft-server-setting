@@ -1,0 +1,59 @@
+version: "3.8"
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: minecraft-survival
+    restart: unless-stopped
+    ports:
+      - "25565:25565"   # Minecraft 默认端口
+      - "25566:25566/udp" # Simple Voice Chat (UDP)
+    environment:
+      EULA: "TRUE"
+      # 服务器配置
+      MODE: survival
+      DIFFICULTY: normal
+      MAX_PLAYERS: 10
+      MOTD: "§bEason's§f Survival §7| §a语音+地图已开启"
+      VIEW_DISTANCE: 10
+      SIMULATION_DISTANCE: 6
+      MAX_TICK_TIME: 60000
+      ENABLE_FLIGHT: false
+      SPAWN_PROTECTION: 16
+      HARDCORE: false
+      WHITE_LIST: false
+      PVP: true
+      FORCE_GAMEMODE: false
+      SPAWN_ANIMALS: true
+      SPAWN_MONSTERS: true
+      GENERATE_STRUCTURES: true
+      LEVEL: world
+      # 内存配置 (根据你的机器调整)
+      MEMORY: 3G
+      # MOD 配置
+      MODS: https://github.com/comp500/Cloudscapes/releases/download/v1.0.0-1.20.1/cloudscapes-1.0.0.jar,https://cdn.modrinth.com/data/89O3ij2S/versions/mc1.20.1-fabric/lithium-fabric-mc1.20.1-v0.11.2.jar,https://cdn.modrinth.com/data/h4TNt9fM/versions/mc1.20.1-fabric/Phosphor-1.20.1.jar,https://cdn.modrinth.com/data/aCjF1RjQ/versions/mc1.20.1-fabric/voicechat-fabric-1.20.1-2.5.16.jar,https://cdn.modrinth.com/data/OBm1EnfQ/versions/mc1.20.1-fabric/bluemap-3.12.jar,https://cdn.modrinth.com/data/fQEb0iDF/versions/mc1.20.1-fabric/fabric-api-0.92.2+1.20.1.jar
+      # 挂载数据目录
+    volumes:
+      - ./world-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 120s
+
+  # BlueMap web 服务器
+  bluemap:
+    image: nginx:alpine
+    container_name: minecraft-bluemap
+    restart: unless-stopped
+    ports:
+      - "8100:80"
+    volumes:
+      - ./world-data/bluemap:/usr/share/nginx/html:ro
+    depends_on:
+      - minecraft
+
+networks:
+  default:
+    name: minecraft-net

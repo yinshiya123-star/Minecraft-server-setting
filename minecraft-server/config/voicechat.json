@@ -1,0 +1,29 @@
+# Simple Voice Chat 配置
+# 文件位置: /data/config/voicechat.json (容器内)
+# 
+# 语音聊天说明:
+# - 进入游戏后按 V 键打开语音设置
+# - 默认开启麦克风自动传输 (proximity voice)
+# - 可以切换到按键说话 (push to talk)
+
+{
+  "voiceEnabled": true,
+  "voiceHost": "0.0.0.0",
+  "voicePort": 25566,
+  "cameraDistance": 128,
+  "voiceDistance": 16,
+  " footstepsDistance": 16,
+  "voiceProximityThreshold": -1.0,
+  "recordingThreshold": -1.0,
+  "pushToTalk": false,
+  "voiceActivation": true,
+  "positionalAudio": true,
+  "monoAudio": false,
+  "spatialAudio": true,
+  "hideDisabledPlayer": false,
+  "showVoiceIndicators": true,
+  "indicatorDuration": 3,
+  "voiceChatContainer": "SHARED_MEMORY",
+  "group": "default",
+  "model": "direct"
+}
